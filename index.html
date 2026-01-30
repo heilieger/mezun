@@ -5,7 +5,7 @@
     <title>Gurur Tablosu</title>
     <style>
         body { background: #111; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; overflow: hidden; }
-        
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
         .banner-box {
             background-color: white;
             width: 98vw; height: 55vh;
@@ -28,7 +28,17 @@
         #s-school { font-size: 2.5rem; color: #e30613; font-weight: bold; margin: 15px 0; text-transform: uppercase; }
         #s-dept   { font-size: 2.2rem; color: #555; font-weight: bold; font-style: italic; margin: 0; }
 
-        .top-tag { position: absolute; top: 15px; font-size: 1.2rem; color: #e30613; font-weight: 900; letter-spacing: 5px; }
+        .top-tag { 
+    position: absolute; 
+    top: 20px; 
+    font-family: 'Playfair Display', serif; /* Şaşalı tırnaklı font */
+    font-size: 3.5rem; /* Boyutu büyütüldü */
+    color: #e30613; 
+    font-style: italic; /* İtalik yapıldı */
+    font-weight: 700;
+    text-transform: none; /* Sizin yazdığınız gibi (Title Case) görünmesi için */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1); /* Hafif derinlik */
+}
         
         /* Hata mesajı alanı (Ekranda görünürse kodda hata var demektir) */
         #error-log { position: absolute; bottom: 0; color: red; font-size: 0.8rem; background: rgba(0,0,0,0.1); }
@@ -38,7 +48,7 @@
 
     <div class="banner-box">
         <img src="i.png" class="watermark" alt="">
-        <div class="top-tag">GURUR TABLOMUZ</div>
+        <div class="top-tag">Gurur Tablomuz</div>
         
         <div id="main-content" class="content">
             <div id="s-name">SİSTEM YÜKLENİYOR</div>
@@ -217,4 +227,5 @@
     </script>
 </body>
 </html>
+
 
