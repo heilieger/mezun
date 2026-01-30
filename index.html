@@ -3,45 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <title>Gurur Tablosu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    
     <style>
-        body { background: #111; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; overflow: hidden; }
-        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+        body { 
+            background: #111; 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            overflow: hidden; 
+        }
+
         .banner-box {
             background-color: white;
-            width: 98vw; height: 55vh;
+            width: 98vw; 
+            height: 60vh; /* 3 satır için yükseklik hafif artırıldı */
             border: 15px solid #e30613;
-            border-radius: 25px;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            text-align: center; position: relative; box-sizing: border-box;
+            border-radius: 30px;
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center;
+            text-align: center; 
+            position: relative; 
+            box-sizing: border-box;
+            box-shadow: 0 0 60px rgba(0,0,0,0.8);
         }
 
-        /* Arka Plan Logosu (Ultra Şeffaf) */
+        /* Arka Plan Logosu (Filigran) */
         .watermark {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            width: 40%; opacity: 0.07; z-index: 1; pointer-events: none;
+            position: absolute; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%);
+            width: 40%; 
+            opacity: 0.06; 
+            z-index: 1; 
+            pointer-events: none;
         }
 
-        .content { position: relative; z-index: 10; width: 95%; transition: opacity 0.6s; }
+        .content { 
+            position: relative; 
+            z-index: 10; 
+            width: 95%; 
+            transition: opacity 0.8s ease-in-out; 
+        }
 
-        /* 3 Katmanlı Yazı Yapısı */
-        #s-name   { font-size: 4rem; color: #000; font-weight: 900; text-transform: uppercase; margin: 0; }
-        #s-school { font-size: 2.5rem; color: #e30613; font-weight: bold; margin: 15px 0; text-transform: uppercase; }
-        #s-dept   { font-size: 2.2rem; color: #555; font-weight: bold; font-style: italic; margin: 0; }
-
+        /* İSTEDİĞİNİZ ŞAŞALI BAŞLIK */
         .top-tag { 
-    position: absolute; 
-    top: 20px; 
-    font-family: 'Playfair Display', serif; /* Şaşalı tırnaklı font */
-    font-size: 3.5rem; /* Boyutu büyütüldü */
-    color: #e30613; 
-    font-style: italic; /* İtalik yapıldı */
-    font-weight: 700;
-    text-transform: none; /* Sizin yazdığınız gibi (Title Case) görünmesi için */
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.1); /* Hafif derinlik */
-}
-        
-        /* Hata mesajı alanı (Ekranda görünürse kodda hata var demektir) */
-        #error-log { position: absolute; bottom: 0; color: red; font-size: 0.8rem; background: rgba(0,0,0,0.1); }
+            position: absolute; 
+            top: 20px; 
+            font-family: 'Playfair Display', serif; /* Şaşalı font */
+            font-size: 3.8rem; /* Daha büyük */
+            color: #e30613; 
+            font-style: italic; /* İtalik */
+            font-weight: 700;
+            text-transform: none; /* Sadece baş harfler büyük (Title Case) */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* 3 KATMANLI ÖĞRENCİ BİLGİLERİ */
+        #s-name   { font-size: 4.5rem; color: #000; font-weight: 900; text-transform: uppercase; margin: 10px 0 0 0; }
+        #s-school { font-size: 2.8rem; color: #e30613; font-weight: bold; margin: 12px 0; text-transform: uppercase; }
+        #s-dept   { font-size: 2.4rem; color: #555; font-weight: bold; font-style: italic; margin: 0; }
+
+        #error-log { position: absolute; bottom: 5px; color: red; font-size: 0.7rem; background: rgba(0,0,0,0.05); }
     </style>
 </head>
 <body>
@@ -60,132 +89,129 @@
     </div>
 
     <script>
-        // --- DİKKAT: 124 İSMİ BURAYA EKLERKEN HER SATIR SONUNA VİRGÜL KOYUN ---
         var liste = [
-{ad: "AHMET EFE AKYÜZ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İlahiyat"},
-{ad: "MUHAMMET YILMAZ", okul: "ERZİNCAN BİNALİ YILDIRIM ÜNİVERSİTESİ", bolum: "İktisat"},
-{ad: "MUHAMMET İHSAN AKIN", okul: "AVRASYA ÜNİVERSİTESİ (TRABZON)", bolum: "Odyoloji (Burslu)"},
-{ad: "ZEHRA BAYTAK", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Rehberlik ve Psikolojik Danışmanlık"},
-{ad: "HİRA SAYDAN", okul: "ÜSKÜDAR ÜNİVERSİTESİ (İSTANBUL)", bolum: "Hemşirelik (Ücretli)"},
-{ad: "ARDA DEMİR", okul: "GAZİ ÜNİVERSİTESİ (ANKARA)", bolum: "Bilgisayar Mühendisliği"},
-{ad: "YASEMİN BURCU DAŞTAN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Hemşirelik"},
-{ad: "İLKNUR ÖZYURT", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Diyaliz"},
-{ad: "BELİNAY KARADOĞAN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İngilizce Mütercim ve Tercümanlık"},
-{ad: "MEHMET CAN ALTUNAYAR", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Bilgi ve Belge Yönetimi"},
-{ad: "AHMET EREN TOSUN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Bilgisayar Programcılığı"},
-{ad: "ZEHRA NİDA GÜVEN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Şehir ve Bölge Planlama"},
-{ad: "YUNUS EMRE MORKOÇ", okul: "SELÇUK ÜNİVERSİTESİ (KONYA)", bolum: "Acil Yardım ve Afet Yönetimi"},
-{ad: "ZEYNEP DENİZ", okul: "ERZURUM TEKNİK ÜNİVERSİTESİ", bolum: "Bilgisayar Mühendisliği (İngilizce)"},
-{ad: "ZEYNEP DENİZ", okul: "ERZURUM TEKNİK ÜNİVERSİTESİ", bolum: "Bilgisayar Mühendisliği (İngilizce)"},
-{ad: "ABDULLAH BARIŞ KORKMAZ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Gıda Kalite Kontrolü ve Analizi"},
-{ad: "EGE ENES YILDIRIM", okul: "İSTANBUL AYDIN ÜNİVERSİTESİ", bolum: "Sınıf Öğretmenliği (%50 İndirimli)"},
-{ad: "MELİKE KARDEŞLER", okul: "FIRAT ÜNİVERSİTESİ (ELAZIĞ)", bolum: "Veteriner"},
-{ad: "FURKAN ALPAĞUT", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İktisat"},
-{ad: "MUSTAFACAN DAŞTAN", okul: "SİİRT ÜNİVERSİTESİ", bolum: "Şehir ve Bölge Planlama"},
-{ad: "MUHAMMED MUAZ GÜNBEYİ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Laborant ve Veteriner Sağlık"},
-{ad: "FATİH ÇELEBİ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Kamu Yönetimi"},
-{ad: "MEHMET TAHA KILBAŞ", okul: "BURSA ULUDAĞ ÜNİVERSİTESİ", bolum: "Ekonometri"},
-{ad: "MERTCAN AVCIOĞLU", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Hukuk"},
-{ad: "AYYÜCE DURU YİGİT", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Turizm Rehberliği"},
-{ad: "GÖKÇE BİNGÖL", okul: "DOKUZ EYLÜL ÜNİVERSİTESİ (İZMİR)", bolum: "Harita ve Kadastro"},
-{ad: "MERT ÇEÇEN", okul: "NEVŞEHİR HACI BEKTAŞ VELİ ÜNİVERSİTESİ", bolum: "Moleküler Biyoloji ve Genetik"},
-{ad: "HAVVA UÇAR", okul: "SELÇUK ÜNİVERSİTESİ (KONYA)", bolum: "Metalurji ve Malzeme Mühendisliği"},
-{ad: "HAYAT EZGİSU KELEŞOĞLU", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Veteriner"},
-{ad: "MEHMET ŞANSAL EFE", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Tarım Ekonomisi"},
-{ad: "ATALAY YILMAZ", okul: "BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ", bolum: "Nanobilim ve Nanoteknoloji"},
-{ad: "BERKE DÖŞKAYA", okul: "ERZURUM TEKNİK ÜNİVERSİTESİ", bolum: "Makine Mühendisliği"},
-{ad: "BAŞAK SILA GÜDER", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Tarla Bitkileri"},
-{ad: "GÖRKEM KARATAŞ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Kamu Yönetimi (İÖ)"},
-{ad: "DOĞUKAN YILMAZ", okul: "ARKIN YARATICI SANATLAR VE TASARIM ÜNİVERSİTESİ (KKTC-GİRNE)", bolum: "İç Mimarlık ve Çevre Tasarımı (İngilizce)(%50 İndirimli)"},
-{ad: "MUHAMMED KAAN KAVCI", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Bilgisayar Programcılığı"},
-{ad: "MUHAMMED MELİH ÇAKICI", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İktisat"},
-{ad: "ASUDE SAMANCI", okul: "ANKARA ÜNİVERSİTESİ", bolum: "Tıp Fakültesi (İngilizce)"},
-{ad: "BUĞRA TURGUT", okul: "TOBB EKONOMİ VE TEKNOLOJİ ÜNİVERSİTESİ (ANKARA)", bolum: "Elektrik-Elektronik Mühendisliği (Burslu)"},
-{ad: "YİĞİT SAATCİOĞLU", okul: "İSTANBUL AYDIN ÜNİVERSİTESİ", bolum: "Pilotaj (İngilizce) (Ücretli)"},
-{ad: "EDANUR YILDIZ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Kamu Yönetimi (İÖ)"},
-{ad: "ERTUĞRUL OSMAN ERTURAN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Kamu Yönetimi (İÖ)"},
-{ad: "EBRAR KURT", okul: "İSTANBUL MEDENİYET ÜNİVERSİTESİ", bolum: "Hukuk Fakültesi"},
-{ad: "KORAY AYDIN", okul: "KARADENİZ TEKNİK ÜNİVERSİTESİ (TRABZON)", bolum: "Biyomedikal Cihaz Teknolojisi"},
-{ad: "MERT KARA", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İşletme"},
-{ad: "ERDEM YÖRENÇ", okul: "ARDAHAN ÜNİVERSİTESİ", bolum: "Siyaset Bilimi ve Kamu Yönetimi"},
-{ad: "AHMET SAİD YAZICI", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Tıp Fakültesi"},
-{ad: "OKAN KARAKOÇ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Uluslararası İlişkiler"},
-{ad: "EMİRHAN ÇEVİK", okul: "BOĞAZİÇİ ÜNİVERSİTESİ (İSTANBUL)", bolum: "Siyaset Bilimi ve Uluslararası İlişkiler (İngilizce)"},
-{ad: "NİSA NUR KARADAŞ", okul: "ÜSKÜDAR ÜNİVERSİTESİ (İSTANBUL)", bolum: "Çocuk Gelişimi (%50 İndirimli)"},
-{ad: "MUHAMMED REŞİT SAYİM", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İnşaat Mühendisliği"},
-{ad: "FERHAT KARA", okul: "İSTANBUL TEKNİK ÜNİVERSİTESİ", bolum: "Bilgisayar Mühendisliği (İngilizce)"},
-{ad: "ÖMER ÇIRAY", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Mimarlık"},
-{ad: "GÖKTUĞ KÖŞKLÜ", okul: "DOKUZ EYLÜL ÜNİVERSİTESİ (İZMİR)", bolum: "İnşaat Mühendisliği"},
-{ad: "BAHAR SEVİNDİ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Radyo, Televizyon ve Sinema"},
-{ad: "MAHMUT KEREM YAPICI", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Makine"},
-{ad: "HÜMEYRA ADIM", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Psikoloji"},
-{ad: "ALİ KURPLİKAYA", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Gastronomi ve Mutfak Sanatları (İÖ)"},
-{ad: "CEREN BALA", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Rekreasyon"},
-{ad: "ÖMER KERİM NARİN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İnşaat Mühendisliği"},
-{ad: "CEYHUN GÖRKEM ŞEN", okul: "IŞIK ÜNİVERSİTESİ (İSTANBUL)", bolum: "Psikoloji (%50 İndirimli)"},
-{ad: "ALİ SAİD TAHTALIOĞLU", okul: "KASTAMONU ÜNİVERSİTESİ", bolum: "Bankacılık ve Sigortacılık"},
-{ad: "MUHAMMED EMİN DOĞAN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Radyo, Televizyon ve Sinema"},
-{ad: "YUSUF TALHA YİLMAZ", okul: "TOBB EKONOMİ VE TEKNOLOJİ ÜNİVERSİTESİ (ANKARA)", bolum: "Siyaset Bilimi ve Uluslararası İlişkiler (Ücretli)"},
-{ad: "METEHAN ÇELEBİ", okul: "ULUSLARARASI FİNAL ÜNİVERSİTESİ (KKTC-GİRNE)", bolum: "Adalet (Burslu)"},
-{ad: "EKREM KORAY GÜL", okul: "GÜMÜŞHANE ÜNİVERSİTESİ", bolum: "Gazetecilik"},
-{ad: "HASAN TAHİR ÇINAR", okul: "İZMİR DEMOKRASİ ÜNİVERSİTESİ", bolum: "Hukuk Fakültesi"},
-{ad: "AKİL BUĞRA ÖZDEMİR", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Turizm ve Otel İşletmeciliği (İÖ)"},
-{ad: "AHMED TARIK ÇINAR", okul: "İZMİR KATİP ÇELEBİ ÜNİVERSİTESİ", bolum: "Malzeme Bilimi ve Mühendisliği (İngilizce)"},
-{ad: "SENA ELİTOK", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Şehir ve Bölge Planlama"},
-{ad: "BERAT GÜDER", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Tarım Ekonomisi"},
-{ad: "ZEYNEP ÜNSAL", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Kamu Yönetimi (İÖ)"},
-{ad: "BERAT TURAN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Kamu Yönetimi"},
-{ad: "CEMAL HAKTAN DAĞDELEN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Yönetim Bilişim Sistemleri (İÖ)"},
-{ad: "BETÜL SEVİNDİ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İnşaat Mühendisliği (İÖ)"},
-{ad: "EMİN MUSTAFA KADİRBEYOĞLU", okul: "İZMİR DEMOKRASİ ÜNİVERSİTESİ", bolum: "Hukuk Fakültesi"},
-{ad: "MEHMET NAİL FİDAN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Sosyoloji (İÖ)"},
-{ad: "MUHAMMET KAYRA BOZKURT", okul: "ORTA DOĞU TEKNİK ÜNİVERSİTESİ (ANKARA)", bolum: "Uluslararası İlişkiler (İngilizce)"},
-{ad: "EMİN YILDIRIM", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Yönetim Bilişim Sistemleri (İÖ)"},
-{ad: "EBUBEKİR ÖZÇELİK", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Peyzaj Mimarlığı"},
-{ad: "MUHAMMET ENES GÜLTEKİN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Bilgisayar Programcılığı"},
-{ad: "AHMET EMİR KIZILKAYA", okul: "AYDIN ADNAN MENDERES ÜNİVERSİTESİ", bolum: "Yönetim Bilişim Sistemleri (İÖ)"},
-{ad: "LİVA TOSUN", okul: "BAYBURT ÜNİVERSİTESİ", bolum: "Beslenme ve Diyetetik"},
-{ad: "MUSTAFA GACIROĞLU", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İnşaat Mühendisliği (İÖ)"},
-{ad: "BEYZA TÜLAY GÖZCÜ", okul: "KARADENİZ TEKNİK ÜNİVERSİTESİ (TRABZON)", bolum: "Peyzaj Mimarlığı"},
-{ad: "GÖKTUĞ KÖMEÇ", okul: "İHSAN DOĞRAMACI BİLKENT ÜNİVERSİTESİ (ANKARA)", bolum: "İç Mimarlık ve Çevre Tasarımı (İngilizce) (Ücretli)"},
-{ad: "GÖRKEM KÖMEÇ", okul: "İHSAN DOĞRAMACI BİLKENT ÜNİVERSİTESİ (ANKARA)", bolum: "İç Mimarlık ve Çevre Tasarımı (İngilizce) (Ücretli)"},
-{ad: "HASAN BEDİRHAN ŞAHİN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Yönetim Bilişim Sistemleri"},
-{ad: "BEYZANUR IŞIK", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Yönetim Bilişim Sistemleri (İÖ)"},
-{ad: "MUHAMMED ELBER KURT", okul: "MARMARA ÜNİVERSİTESİ (İSTANBUL)", bolum: "Hukuk Fakültesi"},
-{ad: "İSMİHAN KAHVECİ", okul: "İSTANBUL ÜNİVERSİTESİ", bolum: "Hukuk Fakültesi"},
-{ad: "BERAT DAĞ", okul: "ERZURUM TEKNİK ÜNİVERSİTESİ", bolum: "İnşaat Mühendisliği (İÖ)"},
-{ad: "VUSLAT BUĞRA ÇELEBİ", okul: "ATILIM ÜNİVERSİTESİ (ANKARA)", bolum: "Hukuk Fakültesi (Ücretli)"},
-{ad: "MUHAMMED DOĞUKAN TOZOĞLU", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Bilgisayar Programcılığı"},
-{ad: "GAMZE ESEN", okul: "İSTANBUL ÜNİVERSİTESİ", bolum: "Hukuk Fakültesi"},
-{ad: "MEHMED SAİD TORUN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Muhasebe ve Vergi Uygulamaları (İÖ)"},
-{ad: "PINAR KARACA", okul: "KOÇ ÜNİVERSİTESİ (İSTANBUL)", bolum: "İşletme (İngilizce) (%25 İndirimli)"},
-{ad: "YAREN GÜNEŞ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Sanat Tarihi"},
-{ad: "HANDE SENA ŞAN", okul: "İSTANBUL OKAN ÜNİVERSİTESİ", bolum: "Mimarlık (%50 İndirimli)"},
-{ad: "FURKAN AY", okul: "İSTANBUL ÜNİVERSİTESİ", bolum: "Hukuk Fakültesi"},
-{ad: "SEMİH ABDULLAH HAZIR", okul: "AKSARAY ÜNİVERSİTESİ", bolum: "İnşaat Mühendisliği (İÖ)"},
-{ad: "HAKAN SEMİH SAMANCI", okul: "OKAN ÜNİVERSİTESİ (İSTANBUL)", bolum: "Hukuk Fakültesi (%50 Burslu)"},
-{ad: "GÖKAY BAĞRIYANIK", okul: "İSTANBUL ÜNİVERSİTESİ (Bk. 789)", bolum: "Hukuk Fakültesi"},
-{ad: "FATİH DÜRÜST", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Bilgi ve Belge Yönetimi (İÖ)"},
-{ad: "FATİH ENES BOZ", okul: "İSTANBUL ÜNİVERSİTESİ (Bk. 789)", bolum: "İşletme"},
-{ad: "MERVE COŞKUN", okul: "İSTANBUL TİCARET ÜNİVERSİTESİ", bolum: "Hukuk Fakültesi (Tam Burslu)"},
-{ad: "RÜMEYSA FATMA ÖZER", okul: "KOCAELİ ÜNİVERSİTESİ", bolum: "Rehberlik ve Psikolojik Danışmanlık"},
-{ad: "ŞÜHEDA EKİNCİ", okul: "ÜSKÜDAR ÜNİVERSİTESİ (İSTANBUL)", bolum: "Siyaset Bilimi ve Uluslararası İlişkiler (İngilizce) (Tam Burslu)"},
-{ad: "MURAT CAN BALİ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Hemşirelik"},
-{ad: "TUĞBA KUKARA", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Hukuk Fakültesi"},
-{ad: "AYŞEGÜL TOKTAY", okul: "ULUDAĞ ÜNİVERSİTESİ (BURSA)", bolum: "Siyaset Bilimi ve Kamu Yönetimi"},
-{ad: "AYŞENUR GÜLLÜK", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Hukuk Fakültesi"},
-{ad: "DİLARA RABİA MARANCI", okul: "ONDOKUZ MAYIS ÜNİVERSİTESİ (SAMSUN)", bolum: "Psikoloji"},
-{ad: "ÖYKÜ İPEK", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Hukuk Fakültesi"},
-{ad: "HATİCE ŞEYMA ŞEGAVLİ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Rehberlik ve Psikolojik Danışmanlık"},
-{ad: "KÜBRA KARAYOL", okul: "DOKUZ EYLÜL ÜNİVERSİTESİ (İZMİR)", bolum: "Hukuk Fakültesi"},
-{ad: "FERHAT CAN KESKİN", okul: "BAYBURT ÜNİVERSİTESİ", bolum: "İnşaat Mühendisliği"},
-{ad: "KÜRŞAT DAL", okul: "ORTA DOĞU TEKNİK ÜNİVERSİTESİ (ANKARA)", bolum: "İktisat (İngilizce)"},
-{ad: "DOĞUKAN KARATAŞ", okul: "ERZURUM TEKNİK ÜNİVERSİTESİ", bolum: "İnşaat Mühendisliği (İÖ)"},
-{ad: "FULDEN YURT", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Hukuk Fakültesi"},
-{ad: "RECEP ESEN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Felsefe"},
-{ad: "SÜMEYYA NUR MAR", okul: "KOCAELİ ÜNİVERSİTESİ", bolum: "Rehberlik ve Psikolojik Danışmanlık"},
-{ad: "FURKAN SALIN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Şehir ve Bölge Planlama"},
-            // Buraya devam edebilirsiniz...
+            {ad: "AHMET EFE AKYÜZ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İlahiyat"},
+            {ad: "MUHAMMET YILMAZ", okul: "ERZİNCAN BİNALİ YILDIRIM ÜNİVERSİTESİ", bolum: "İktisat"},
+            {ad: "MUHAMMET İHSAN AKIN", okul: "AVRASYA ÜNİVERSİTESİ (TRABZON)", bolum: "Odyoloji (Burslu)"},
+            {ad: "ZEHRA BAYTAK", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Rehberlik ve Psikolojik Danışmanlık"},
+            {ad: "HİRA SAYDAN", okul: "ÜSKÜDAR ÜNİVERSİTESİ (İSTANBUL)", bolum: "Hemşirelik (Ücretli)"},
+            {ad: "ARDA DEMİR", okul: "GAZİ ÜNİVERSİTESİ (ANKARA)", bolum: "Bilgisayar Mühendisliği"},
+            {ad: "YASEMİN BURCU DAŞTAN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Hemşirelik"},
+            {ad: "İLKNUR ÖZYURT", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Diyaliz"},
+            {ad: "BELİNAY KARADOĞAN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İngilizce Mütercim ve Tercümanlık"},
+            {ad: "MEHMET CAN ALTUNAYAR", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Bilgi ve Belge Yönetimi"},
+            {ad: "AHMET EREN TOSUN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Bilgisayar Programcılığı"},
+            {ad: "ZEHRA NİDA GÜVEN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Şehir ve Bölge Planlama"},
+            {ad: "YUNUS EMRE MORKOÇ", okul: "SELÇUK ÜNİVERSİTESİ (KONYA)", bolum: "Acil Yardım ve Afet Yönetimi"},
+            {ad: "ZEYNEP DENİZ", okul: "ERZURUM TEKNİK ÜNİVERSİTESİ", bolum: "Bilgisayar Mühendisliği (İngilizce)"},
+            {ad: "ABDULLAH BARIŞ KORKMAZ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Gıda Kalite Kontrolü ve Analizi"},
+            {ad: "EGE ENES YILDIRIM", okul: "İSTANBUL AYDIN ÜNİVERSİTESİ", bolum: "Sınıf Öğretmenliği (%50 İndirimli)"},
+            {ad: "MELİKE KARDEŞLER", okul: "FIRAT ÜNİVERSİTESİ (ELAZIĞ)", bolum: "Veteriner"},
+            {ad: "FURKAN ALPAĞUT", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İktisat"},
+            {ad: "MUSTAFACAN DAŞTAN", okul: "SİİRT ÜNİVERSİTESİ", bolum: "Şehir ve Bölge Planlama"},
+            {ad: "MUHAMMED MUAZ GÜNBEYİ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Laborant ve Veteriner Sağlık"},
+            {ad: "FATİH ÇELEBİ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Kamu Yönetimi"},
+            {ad: "MEHMET TAHA KILBAŞ", okul: "BURSA ULUDAĞ ÜNİVERSİTESİ", bolum: "Ekonometri"},
+            {ad: "MERTCAN AVCIOĞLU", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Hukuk"},
+            {ad: "AYYÜCE DURU YİGİT", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Turizm Rehberliği"},
+            {ad: "GÖKÇE BİNGÖL", okul: "DOKUZ EYLÜL ÜNİVERSİTESİ (İZMİR)", bolum: "Harita ve Kadastro"},
+            {ad: "MERT ÇEÇEN", okul: "NEVŞEHİR HACI BEKTAŞ VELİ ÜNİVERSİTESİ", bolum: "Moleküler Biyoloji ve Genetik"},
+            {ad: "HAVVA UÇAR", okul: "SELÇUK ÜNİVERSİTESİ (KONYA)", bolum: "Metalurji ve Malzeme Mühendisliği"},
+            {ad: "HAYAT EZGİSU KELEŞOĞLU", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Veteriner"},
+            {ad: "MEHMET ŞANSAL EFE", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Tarım Ekonomisi"},
+            {ad: "ATALAY YILMAZ", okul: "BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ", bolum: "Nanobilim ve Nanoteknoloji"},
+            {ad: "BERKE DÖŞKAYA", okul: "ERZURUM TEKNİK ÜNİVERSİTESİ", bolum: "Makine Mühendisliği"},
+            {ad: "BAŞAK SILA GÜDER", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Tarla Bitkileri"},
+            {ad: "GÖRKEM KARATAŞ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Kamu Yönetimi (İÖ)"},
+            {ad: "DOĞUKAN YILMAZ", okul: "ARKIN YARATICI SANATLAR VE TASARIM ÜNİVERSİTESİ (KKTC-GİRNE)", bolum: "İç Mimarlık ve Çevre Tasarımı (İngilizce)(%50 İndirimli)"},
+            {ad: "MUHAMMED KAAN KAVCI", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Bilgisayar Programcılığı"},
+            {ad: "MUHAMMED MELİH ÇAKICI", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İktisat"},
+            {ad: "ASUDE SAMANCI", okul: "ANKARA ÜNİVERSİTESİ", bolum: "Tıp Fakültesi (İngilizce)"},
+            {ad: "BUĞRA TURGUT", okul: "TOBB EKONOMİ VE TEKNOLOJİ ÜNİVERSİTESİ (ANKARA)", bolum: "Elektrik-Elektronik Mühendisliği (Burslu)"},
+            {ad: "YİĞİT SAATCİOĞLU", okul: "İSTANBUL AYDIN ÜNİVERSİTESİ", bolum: "Pilotaj (İngilizce) (Ücretli)"},
+            {ad: "EDANUR YILDIZ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Kamu Yönetimi (İÖ)"},
+            {ad: "ERTUĞRUL OSMAN ERTURAN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Kamu Yönetimi (İÖ)"},
+            {ad: "EBRAR KURT", okul: "İSTANBUL MEDENİYET ÜNİVERSİTESİ", bolum: "Hukuk Fakültesi"},
+            {ad: "KORAY AYDIN", okul: "KARADENİZ TEKNİK ÜNİVERSİTESİ (TRABZON)", bolum: "Biyomedikal Cihaz Teknolojisi"},
+            {ad: "MERT KARA", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İşletme"},
+            {ad: "ERDEM YÖRENÇ", okul: "ARDAHAN ÜNİVERSİTESİ", bolum: "Siyaset Bilimi ve Kamu Yönetimi"},
+            {ad: "AHMET SAİD YAZICI", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Tıp Fakültesi"},
+            {ad: "OKAN KARAKOÇ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Uluslararası İlişkiler"},
+            {ad: "EMİRHAN ÇEVİK", okul: "BOĞAZİÇİ ÜNİVERSİTESİ (İSTANBUL)", bolum: "Siyaset Bilimi ve Uluslararası İlişkiler (İngilizce)"},
+            {ad: "NİSA NUR KARADAŞ", okul: "ÜSKÜDAR ÜNİVERSİTESİ (İSTANBUL)", bolum: "Çocuk Gelişimi (%50 İndirimli)"},
+            {ad: "MUHAMMED REŞİT SAYİM", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İnşaat Mühendisliği"},
+            {ad: "FERHAT KARA", okul: "İSTANBUL TEKNİK ÜNİVERSİTESİ", bolum: "Bilgisayar Mühendisliği (İngilizce)"},
+            {ad: "ÖMER ÇIRAY", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Mimarlık"},
+            {ad: "GÖKTUĞ KÖŞKLÜ", okul: "DOKUZ EYLÜL ÜNİVERSİTESİ (İZMİR)", bolum: "İnşaat Mühendisliği"},
+            {ad: "BAHAR SEVİNDİ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Radyo, Televizyon ve Sinema"},
+            {ad: "MAHMUT KEREM YAPICI", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Makine"},
+            {ad: "HÜMEYRA ADIM", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Psikoloji"},
+            {ad: "ALİ KURPLİKAYA", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Gastronomi ve Mutfak Sanatları (İÖ)"},
+            {ad: "CEREN BALA", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Rekreasyon"},
+            {ad: "ÖMER KERİM NARİN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İnşaat Mühendisliği"},
+            {ad: "CEYHUN GÖRKEM ŞEN", okul: "IŞIK ÜNİVERSİTESİ (İSTANBUL)", bolum: "Psikoloji (%50 İndirimli)"},
+            {ad: "ALİ SAİD TAHTALIOĞLU", okul: "KASTAMONU ÜNİVERSİTESİ", bolum: "Bankacılık ve Sigortacılık"},
+            {ad: "MUHAMMED EMİN DOĞAN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Radyo, Televizyon ve Sinema"},
+            {ad: "YUSUF TALHA YİLMAZ", okul: "TOBB EKONOMİ VE TEKNOLOJİ ÜNİVERSİTESİ (ANKARA)", bolum: "Siyaset Bilimi ve Uluslararası İlişkiler (Ücretli)"},
+            {ad: "METEHAN ÇELEBİ", okul: "ULUSLARARASI FİNAL ÜNİVERSİTESİ (KKTC-GİRNE)", bolum: "Adalet (Burslu)"},
+            {ad: "EKREM KORAY GÜL", okul: "GÜMÜŞHANE ÜNİVERSİTESİ", bolum: "Gazetecilik"},
+            {ad: "HASAN TAHİR ÇINAR", okul: "İZMİR DEMOKRASİ ÜNİVERSİTESİ", bolum: "Hukuk Fakültesi"},
+            {ad: "AKİL BUĞRA ÖZDEMİR", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Turizm ve Otel İşletmeciliği (İÖ)"},
+            {ad: "AHMED TARIK ÇINAR", okul: "İZMİR KATİP ÇELEBİ ÜNİVERSİTESİ", bolum: "Malzeme Bilimi ve Mühendisliği (İngilizce)"},
+            {ad: "SENA ELİTOK", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Şehir ve Bölge Planlama"},
+            {ad: "BERAT GÜDER", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Tarım Ekonomisi"},
+            {ad: "ZEYNEP ÜNSAL", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Kamu Yönetimi (İÖ)"},
+            {ad: "BERAT TURAN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Kamu Yönetimi"},
+            {ad: "CEMAL HAKTAN DAĞDELEN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Yönetim Bilişim Sistemleri (İÖ)"},
+            {ad: "BETÜL SEVİNDİ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İnşaat Mühendisliği (İÖ)"},
+            {ad: "EMİN MUSTAFA KADİRBEYOĞLU", okul: "İZMİR DEMOKRASİ ÜNİVERSİTESİ", bolum: "Hukuk Fakültesi"},
+            {ad: "MEHMET NAİL FİDAN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Sosyoloji (İÖ)"},
+            {ad: "MUHAMMET KAYRA BOZKURT", okul: "ORTA DOĞU TEKNİK ÜNİVERSİTESİ (ANKARA)", bolum: "Uluslararası İlişkiler (İngilizce)"},
+            {ad: "EMİN YILDIRIM", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Yönetim Bilişim Sistemleri (İÖ)"},
+            {ad: "EBUBEKİR ÖZÇELİK", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Peyzaj Mimarlığı"},
+            {ad: "MUHAMMET ENES GÜLTEKİN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Bilgisayar Programcılığı"},
+            {ad: "AHMET EMİR KIZILKAYA", okul: "AYDIN ADNAN MENDERES ÜNİVERSİTESİ", bolum: "Yönetim Bilişim Sistemleri (İÖ)"},
+            {ad: "LİVA TOSUN", okul: "BAYBURT ÜNİVERSİTESİ", bolum: "Beslenme ve Diyetetik"},
+            {ad: "MUSTAFA GACIROĞLU", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "İnşaat Mühendisliği (İÖ)"},
+            {ad: "BEYZA TÜLAY GÖZCÜ", okul: "KARADENİZ TEKNİK ÜNİVERSİTESİ (TRABZON)", bolum: "Peyzaj Mimarlığı"},
+            {ad: "GÖKTUĞ KÖMEÇ", okul: "İHSAN DOĞRAMACI BİLKENT ÜNİVERSİTESİ (ANKARA)", bolum: "İç Mimarlık ve Çevre Tasarımı (İngilizce) (Ücretli)"},
+            {ad: "GÖRKEM KÖMEÇ", okul: "İHSAN DOĞRAMACI BİLKENT ÜNİVERSİTESİ (ANKARA)", bolum: "İç Mimarlık ve Çevre Tasarımı (İngilizce) (Ücretli)"},
+            {ad: "HASAN BEDİRHAN ŞAHİN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Yönetim Bilişim Sistemleri"},
+            {ad: "BEYZANUR IŞIK", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Yönetim Bilişim Sistemleri (İÖ)"},
+            {ad: "MUHAMMED ELBER KURT", okul: "MARMARA ÜNİVERSİTESİ (İSTANBUL)", bolum: "Hukuk Fakültesi"},
+            {ad: "İSMİHAN KAHVECİ", okul: "İSTANBUL ÜNİVERSİTESİ", bolum: "Hukuk Fakültesi"},
+            {ad: "BERAT DAĞ", okul: "ERZURUM TEKNİK ÜNİVERSİTESİ", bolum: "İnşaat Mühendisliği (İÖ)"},
+            {ad: "VUSLAT BUĞRA ÇELEBİ", okul: "ATILIM ÜNİVERSİTESİ (ANKARA)", bolum: "Hukuk Fakültesi (Ücretli)"},
+            {ad: "MUHAMMED DOĞUKAN TOZOĞLU", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Bilgisayar Programcılığı"},
+            {ad: "GAMZE ESEN", okul: "İSTANBUL ÜNİVERSİTESİ", bolum: "Hukuk Fakültesi"},
+            {ad: "MEHMED SAİD TORUN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Muhasebe ve Vergi Uygulamaları (İÖ)"},
+            {ad: "PINAR KARACA", okul: "KOÇ ÜNİVERSİTESİ (İSTANBUL)", bolum: "İşletme (İngilizce) (%25 İndirimli)"},
+            {ad: "YAREN GÜNEŞ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Sanat Tarihi"},
+            {ad: "HANDE SENA ŞAN", okul: "İSTANBUL OKAN ÜNİVERSİTESİ", bolum: "Mimarlık (%50 İndirimli)"},
+            {ad: "FURKAN AY", okul: "İSTANBUL ÜNİVERSİTESİ", bolum: "Hukuk Fakültesi"},
+            {ad: "SEMİH ABDULLAH HAZIR", okul: "AKSARAY ÜNİVERSİTESİ", bolum: "İnşaat Mühendisliği (İÖ)"},
+            {ad: "HAKAN SEMİH SAMANCI", okul: "OKAN ÜNİVERSİTESİ (İSTANBUL)", bolum: "Hukuk Fakültesi (%50 Burslu)"},
+            {ad: "GÖKAY BAĞRIYANIK", okul: "İSTANBUL ÜNİVERSİTESİ (Bk. 789)", bolum: "Hukuk Fakültesi"},
+            {ad: "FATİH DÜRÜST", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Bilgi ve Belge Yönetimi (İÖ)"},
+            {ad: "FATİH ENES BOZ", okul: "İSTANBUL ÜNİVERSİTESİ (Bk. 789)", bolum: "İşletme"},
+            {ad: "MERVE COŞKUN", okul: "İSTANBUL TİCARET ÜNİVERSİTESİ", bolum: "Hukuk Fakültesi (Tam Burslu)"},
+            {ad: "RÜMEYSA FATMA ÖZER", okul: "KOCAELİ ÜNİVERSİTESİ", bolum: "Rehberlik ve Psikolojik Danışmanlık"},
+            {ad: "ŞÜHEDA EKİNCİ", okul: "ÜSKÜDAR ÜNİVERSİTESİ (İSTANBUL)", bolum: "Siyaset Bilimi ve Uluslararası İlişkiler (İngilizce) (Tam Burslu)"},
+            {ad: "MURAT CAN BALİ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Hemşirelik"},
+            {ad: "TUĞBA KUKARA", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Hukuk Fakültesi"},
+            {ad: "AYŞEGÜL TOKTAY", okul: "ULUDAĞ ÜNİVERSİTESİ (BURSA)", bolum: "Siyaset Bilimi ve Kamu Yönetimi"},
+            {ad: "AYŞENUR GÜLLÜK", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Hukuk Fakültesi"},
+            {ad: "DİLARA RABİA MARANCI", okul: "ONDOKUZ MAYIS ÜNİVERSİTESİ (SAMSUN)", bolum: "Psikoloji"},
+            {ad: "ÖYKÜ İPEK", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Hukuk Fakültesi"},
+            {ad: "HATİCE ŞEYMA ŞEGAVLİ", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Rehberlik ve Psikolojik Danışmanlık"},
+            {ad: "KÜBRA KARAYOL", okul: "DOKUZ EYLÜL ÜNİVERSİTESİ (İZMİR)", bolum: "Hukuk Fakültesi"},
+            {ad: "FERHAT CAN KESKİN", okul: "BAYBURT ÜNİVERSİTESİ", bolum: "İnşaat Mühendisliği"},
+            {ad: "KÜRŞAT DAL", okul: "ORTA DOĞU TEKNİK ÜNİVERSİTESİ (ANKARA)", bolum: "İktisat (İngilizce)"},
+            {ad: "DOĞUKAN KARATAŞ", okul: "ERZURUM TEKNİK ÜNİVERSİTESİ", bolum: "İnşaat Mühendisliği (İÖ)"},
+            {ad: "FULDEN YURT", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Hukuk Fakültesi"},
+            {ad: "RECEP ESEN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Felsefe"},
+            {ad: "SÜMEYYA NUR MAR", okul: "KOCAELİ ÜNİVERSİTESİ", bolum: "Rehberlik ve Psikolojik Danışmanlık"},
+            {ad: "FURKAN SALIN", okul: "ATATÜRK ÜNİVERSİTESİ (ERZURUM)", bolum: "Şehir ve Bölge Planlama"}
         ];
 
         var sira = 0;
@@ -194,6 +220,7 @@
 
         function guncelle() {
             try {
+                // Önce karart (Geçiş efekti)
                 contentDiv.style.opacity = 0;
                 
                 setTimeout(function() {
@@ -207,25 +234,25 @@
                     document.getElementById('s-school').innerHTML = o.okul;
                     document.getElementById('s-dept').innerHTML = o.bolum;
                     
+                    // Geri aydınlat
                     contentDiv.style.opacity = 1;
+                    
+                    // Bir sonraki öğrenciye geç
                     sira = (sira + 1) % liste.length;
-                }, 600);
+                }, 800);
             } catch (e) {
                 logArea.innerHTML = "JS HATASI: " + e.message;
             }
         }
 
-        // Sayfa yüklendiğinde başlat
         window.onload = function() {
             if (typeof liste !== 'undefined' && liste.length > 0) {
                 guncelle();
                 setInterval(guncelle, 5000);
             } else {
-                logArea.innerHTML = "HATA: Liste dizisi tanımlanamadı veya boş.";
+                logArea.innerHTML = "HATA: Liste yüklenemedi.";
             }
         };
     </script>
 </body>
 </html>
-
-
