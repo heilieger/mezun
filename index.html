@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gurur Tablosu</title>
+    <style>
+        body { background: #111; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; overflow: hidden; }
+        
+        .banner-box {
+            background-color: white;
+            width: 98vw; height: 55vh;
+            border: 15px solid #e30613;
+            border-radius: 25px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; position: relative; box-sizing: border-box;
+        }
+
+        /* Arka Plan Logosu (Ultra Şeffaf) */
+        .watermark {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 40%; opacity: 0.07; z-index: 1; pointer-events: none;
+        }
+
+        .content { position: relative; z-index: 10; width: 95%; transition: opacity 0.6s; }
+
+        /* 3 Katmanlı Yazı Yapısı */
+        #s-name   { font-size: 4rem; color: #000; font-weight: 900; text-transform: uppercase; margin: 0; }
+        #s-school { font-size: 2.5rem; color: #e30613; font-weight: bold; margin: 15px 0; text-transform: uppercase; }
+        #s-dept   { font-size: 2.2rem; color: #555; font-weight: bold; font-style: italic; margin: 0; }
+
+        .top-tag { position: absolute; top: 15px; font-size: 1.2rem; color: #e30613; font-weight: 900; letter-spacing: 5px; }
+        
+        /* Hata mesajı alanı (Ekranda görünürse kodda hata var demektir) */
+        #error-log { position: absolute; bottom: 0; color: red; font-size: 0.8rem; background: rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+    <div class="banner-box">
+        <img src="i.png" class="watermark" alt="">
+        <div class="top-tag">GURUR TABLOMUZ</div>
+        
+        <div id="main-content" class="content">
+            <div id="s-name">SİSTEM YÜKLENİYOR</div>
+            <div id="s-school">Lütfen Bekleyiniz</div>
+            <div id="s-dept">Veriler İşleniyor...</div>
+        </div>
+
+        <div id="error-log"></div>
+    </div>
+
+    <script>
+        // --- DİKKAT: 124 İSMİ BURAYA EKLERKEN HER SATIR SONUNA VİRGÜL KOYUN ---
+        var liste = [
+            {ad: "SÜMEYYE ÇELİK", okul: "ATATÜRK ÜNİVERSİTESİ", bolum: "Hemşirelik"},
+            {ad: "FURKAN YILDIZ", okul: "İSTANBUL TEKNİK ÜNİVERSİTESİ", bolum: "Bilgisayar Mühendisliği"},
+            {ad: "ŞEYMA NUR", okul: "MARMARA ÜNİVERSİTESİ", bolum: "Okul Öncesi Öğretmenliği"},
+            {ad: "AHMET YILMAZ", okul: "ANKARA ÜNİVERSİTESİ", bolum: "Hukuk Fakültesi"}
+            // Buraya devam edebilirsiniz...
+        ];
+
+        var sira = 0;
+        var contentDiv = document.getElementById('main-content');
+        var logArea = document.getElementById('error-log');
+
+        function guncelle() {
+            try {
+                contentDiv.style.opacity = 0;
+                
+                setTimeout(function() {
+                    if (liste.length === 0) {
+                        document.getElementById('s-name').innerHTML = "LİSTE BOŞ";
+                        return;
+                    }
+
+                    var o = liste[sira];
+                    document.getElementById('s-name').innerHTML = o.ad;
+                    document.getElementById('s-school').innerHTML = o.okul;
+                    document.getElementById('s-dept').innerHTML = o.bolum;
+                    
+                    contentDiv.style.opacity = 1;
+                    sira = (sira + 1) % liste.length;
+                }, 600);
+            } catch (e) {
+                logArea.innerHTML = "JS HATASI: " + e.message;
+            }
+        }
+
+        // Sayfa yüklendiğinde başlat
+        window.onload = function() {
+            if (typeof liste !== 'undefined' && liste.length > 0) {
+                guncelle();
+                setInterval(guncelle, 5000);
+            } else {
+                logArea.innerHTML = "HATA: Liste dizisi tanımlanamadı veya boş.";
+            }
+        };
+    </script>
+</body>
+</html>
